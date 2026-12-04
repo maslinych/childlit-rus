@@ -58,5 +58,4 @@ tex-header := latex_header_ru.tex
 	pdflatex $<
 	pdflatex $<
 
-test: 
-	python3 test_data.py
+test: test-dataset
