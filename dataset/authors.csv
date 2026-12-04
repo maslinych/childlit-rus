@@ -5762,9 +5762,8 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 КонашевичВМ,"Конашевич, Владимир Михайлович",Q3655863,m,1888,1963,"Конашевич, В.; Конашевич, В. М.; Конашевич, Владимир; С. М.",русский,NA,NA
 КондаковАД,NA,NA,m,NA,NA,"Кондаков, А. Д.",NA,NA,NA
 КондаковГ,NA,NA,m,NA,NA,"Кондаков, Георгий",NA,NA,NA
-КондиайнЭ,"Кондиайн Элеонора Максимилиановна",NA,f,1899,1986,"Кондиайн, Э.",NA,,
-",https://nkvd.tomsk.ru/researches/passional/kondiajn-ur-mesmaher-eleonora-maksimilianovna/
-КондратенкоЛ,",NA,m,1930,2002,"Кондратенко, Л.; Кондратенко, Леонард; Кондратенко, Леонид",NA,NA,"http://viaf.org/viaf/21154381000730291683;   https://xn----8sbad3apel9a9a1f.xn--p1ai/abc/kondrashenko-leonard-ivanovich/",
+КондиайнЭ,"Кондиайн, Элеонора Максимилиановна",NA,f,1899,1986,"Кондиайн, Э.",NA,Урожд. Месмахер,https://nkvd.tomsk.ru/researches/passional/kondiajn-ur-mesmaher-eleonora-maksimilianovna/
+КондратенкоЛ,"Кондрашенко, Леонард Иванович",NA,m,1930,2002,"Кондратенко, Л.; Кондратенко, Леонард; Кондратенко, Леонид",NA,NA,"http://viaf.org/viaf/21154381000730291683;   https://xn----8sbad3apel9a9a1f.xn--p1ai/abc/kondrashenko-leonard-ivanovich/"
 КондратковскаяНГ,"Кондратковская, Нина Георгиевна",Q4230548,f,1913,1991,"Кондратковская, Н.; Кондратковская, Н. Г.; Кондратковская, Нина",русский,NA,NA
 КондратовАМ,"Кондратов, Александр Михайлович",Q2347952,m,1937,1993,"Кондратов, А.; Кондратов, А. М.; Кондратов, Александр",русский,NA,NA
 КондратовФ,NA,NA,m,NA,NA,"Кондратов, Ф.",NA,NA,NA
@@ -9511,8 +9510,7 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 ПолотайН,"Полотай, Николай Исидорович",Q12141852,m,1909,1987,"Полотай, Николай",NA,NA,NA
 ПолоцкаяС,NA,NA,f,NA,NA,"Полоцкая, С.; Полоцкая, Серафима",NA,NA,NA
 ПолоцкаяЭА,NA,NA,f,NA,NA,"Полоцкая, Э. А.",NA,NA,NA
-ПолоцкийСА,"
-",Q4370723,m,1905,1952,"Полоцкий, С.",NA,NA,"РНБ электронный каталог https://lavkapisateley.spb.ru/enciklopediya/p/polockij-"
+ПолоцкийСА,"Полоцкий, Семен Анатольевич",Q4370723,m,1905,1952,"Полоцкий, С.",NA,NA,"РНБ электронный каталог https://lavkapisateley.spb.ru/enciklopediya/p/polockij-"
 ПолтавецОФ,NA,NA,NA,NA,NA,"Полтавец, О. Ф.",NA,NA,NA
 ПолтавскийС,NA,NA,m,NA,NA,"Полтавский, С.",NA,NA,NA
 ПолтевК,NA,NA,m,NA,NA,"Полтев, Константин",NA,NA,NA
@@ -10247,8 +10245,7 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 РотарьА,NA,NA,NA,NA,NA,"Ротарь, А.",NA,NA,NA
 РотенфельдБ,NA,NA,m,NA,NA,"Ротенфельд, Борис",NA,NA,NA
 РотштейнФА,"Ротштейн, Фёдор Аронович ;Ротштейн, Федор Аронович",Q1422265,m,1871,1953,"Ротштейн, Ф. А.",русский,NA,NA
-РоуД,NA,NA,f,1898,1969,"Роу, Дороти",английский,"
-Rowe,",NA
+РоуД,NA,NA,f,1898,1969,"Роу, Дороти",английский,"Rowe, Dorothy. О ней: https://www.findagrave.com/memorial/229694851/dorothy-r.-goss ; https://catalog.hathitrust.org/Record/009930149",NA
 РохмистровВ,NA,NA,m,NA,NA,"Рохмистров, В.",NA,NA,NA
 РохтР,"Рохт, Ричард",Q2150467,m,1891,1950,"Рохт, Р.",эстонский,NA,NA
 РочевЕ,"Рочев, Егор Васильевич",Q10953069,m,1937,2012,"Рочев, Егор",русский,NA,NA
