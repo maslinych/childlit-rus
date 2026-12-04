@@ -63,7 +63,8 @@ cat("Nonmatched authors\n")
 d.a %>% filter(author!="NOAUTHOR" & is.na(author_std))
 
 a.std <- d.a %>% group_by(vol, num) %>%
-    summarise(author_std = paste(author_std, collapse="; "),
+    ## NOAUTHOR в списке с другими авторами (сборники) в author_std не переносим
+    summarise(author_std = paste(author_std[!(author == "NOAUTHOR" & n() > 1)], collapse="; "),
               orig_lang = paste(unique(orig_lang[!is.na(orig_lang)]), collapse = "; "))
 
 
