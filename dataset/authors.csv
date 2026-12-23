@@ -2852,8 +2852,7 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 ГневушевМА,NA,NA,m,NA,NA,"Гневушев, М. А.",NA,NA,NA
 ГнединаТЕ,"Гнедина, Татьяна Евгеньевна",Q4140629,f,1924,NA,"Гнедина, Т. Е.; Гнедина, Татьяна",русский,NA,NA
 ГнеушевВ,NA,NA,m,NA,NA,"Гнеушев, В.",NA,NA,NA
-ГниловскийВГ,NA,NA,m,NA,NA,"Гниловский, В. Г.; Гниловский, Владимир",NA,NA,NA
-ГниловскойВГ,NA,NA,m,NA,NA,"Гниловской, В. Г.",NA,NA,NA
+ГниловскийВГ,"Гниловский, Владимир Георгиевич",NA,m,NA,NA,"Гниловский, В. Г.; Гниловский, Владимир",NA,NA,NA
 ГоС,NA,NA,m,1927,1968,"Го, Сюй.",китайский,"о нем: http://hkcinema.gotar.ru/chinlit/4/guoxu/guoxu.htm",NA
 ГоббеЛА,NA,NA,f,NA,NA,"Гоббе, Л. А.; Гоббе, Лидия",NA,NA,NA
 ГоворВ,NA,NA,NA,NA,NA,"Говор, В.",NA,NA,NA
