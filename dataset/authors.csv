@@ -4346,7 +4346,7 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 ЗайцевКН,NA,NA,m,NA,NA,"Зайцев, К. Н.",NA,NA,NA
 ЗайцевЛ,NA,NA,m,NA,NA,"Зайцев, Л.",NA,NA,NA
 ЗайцеваА,NA,NA,f,NA,NA,"Зайцева, А.",NA,NA,NA
-ЗакАА,"Зак А. А.",NA,m,1891,1980,"Зак, А. А.",русский,NA,NA
+ЗакАА,"Зак А. А.",NA,m,NA,NA,"Зак, А. А.",русский,NA,NA
 ЗакАГ,"Зак Авенир Григорьевич",Q4184551,m,1919,1974,"Зак, А.; Зак, Авраам",NA,NA,NA
 ЗакАЗ,NA,NA,NA,NA,NA,"Зак, А. З.",NA,NA,NA
 ЗакВГ,NA,NA,NA,NA,NA,"Зак, В. Г.",NA,NA,NA
