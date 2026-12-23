@@ -4634,7 +4634,8 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 ИбрагимовМ,"Mirza Ibrahimov",Q1755450,m,1911,1993,"Ибрагимов, Мирза",азербайджанский,NA,NA
 ИбраевЭ,NA,NA,m,NA,NA,"Ибраев, Э.",NA,NA,NA
 ИбсенГ,"Henrik Ibsen",Q36661,m,1828,1906,"Ибсен, Г.",норвежский,NA,NA
-ИваненкоВ,"Valeriia Ivanenko",Q4195706,f,1926,1968,"Иваненко, В.; Иваненко, Валерия",русский,NA,NA
+ИваненкоВ,"Иваненко, В.",NA,NA,NA,NA,"Иваненко, В.",NA,NA,NA
+ИваненкоВалерия,"Valeriia Ivanenko",Q4195706,f,1926,1968,"Иваненко, Валерия",русский,NA,NA
 ИваненкоЕ,"Шапошникова-Иваненко Елена Михайловна",NA,f,1888,1971,"Иваненко, Е.",NA,Художница,"https://ru.ruwiki.ru/wiki/Шапошникова-Иваненко,_Елена_Михайловна?utm_referrer=https://yandex.ru/search/?text=%25D0%2598%25D0%25B2%25D0%25B0%25D0%25BD%25D0%25B5%25D0%25BD%25D0%25BA%25D0%25BE%252C%2B%25D0%2595%25D0%25BB%25D0%25B5%25D0%25BD%25D0%25B0%2B%25D0"
 ИваненкоОД,"Oksana Ivanenko",Q4195713,f,1906,1997,"Иваненко, О.; Иваненко, О. Д.; Иваненко, Оксана",украинский,NA,NA
 Иванов-ВаноИ,"Ivan Ivanov-Vano",Q1066055,m,1900,1987,"Иванов-Вано, И.",русский,NA,NA
@@ -4689,8 +4690,8 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 ИвановаВ,NA,NA,f,NA,NA,"Иванова, В.",NA,NA,NA
 ИвановаВА,NA,NA,f,NA,NA,"Иванова, В. А.",NA,NA,NA
 ИвановаВИ,NA,NA,f,NA,NA,"Иванова, В. И.",NA,NA,NA
-ИвановаЛ,"Иванова Л. П.",NA,f,1936,2007,"Иванова, Л.",NA,NA,NA
-ИвановаЛП,NA,NA,f,NA,NA,"Иванова, Л. П.",NA,NA,NA
+ИвановаЛ,,NA,f,NA,NA,"Иванова, Л.",NA,NA,NA
+ИвановаЛП,"Иванова Л. П.",NA,f,1936,2007,"Иванова, Л. П.",NA,NA,NA
 ИвановаМН,NA,NA,f,NA,NA,"Иванова, М. Н.",NA,NA,NA
 ИвановаНИ,NA,NA,f,NA,NA,"Иванова, Н. И.",NA,NA,NA
 ИвановаНТ,"Иванова, Нина Тимофеевна",NA,f,NA,NA,"Иванова, Н. Т.",NA,NA,NA
@@ -6616,6 +6617,7 @@ author_std,fullname,qid,gender,birth_year,death_year,author,languages,comments,s
 ЛавринайтисВ,"Лавринайтис Виктор Брониславович",NA,m,1915,2003,"Лавринайтис, В.",NA,NA,"РНБ, https://khilokmuseum.ru/index.php/kraevedenie/izvestnye-zemlyaki/99-pisatel-viktor-bronislavovich-lavrinajtis?ysclid=mtwrwi3xis250435116 ; https://ez.chita.ru/encycl/person/?id=6356&ysclid=mtwrwkus4d806816357"
 ЛавриновичИ,NA,NA,NA,NA,NA,"Лавринович, И.",NA,NA,NA
 ЛавровА,"Лавров, Александр Сергеевич",Q4252172,m,1929,2011,"Лавров, А.",русский,NA,NA
+ЛавровАМ,"Лавров, Алексей Модестович",Q15070885,m,1887,1942,"Лавров, А. М.",русский,NA,"Каталог РНБ"
 ЛавровВ,NA,NA,m,NA,NA,"Лавров, В.",NA,NA,NA
 ЛавровГД,NA,NA,m,NA,NA,"Лавров, Г.; Лавров, Г. Д.",NA,NA,NA
 ЛавровДА,NA,NA,m,NA,NA,"Лавров, Д. А.",NA,NA,NA
