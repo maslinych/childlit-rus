@@ -797,7 +797,7 @@ def split_title_at_city(tail):
 
 def extract_title(rec, verbose=False):
     the_same = re.compile(r'(?<alltitle>Т\s*о\s*ж\s*е\s*[.,])(?<remainder>.*)$')
-    ref = re.compile(r'(?<alltitle>.+)\s+[(]?См\.\s*№?\s*(?<ref>[1-9][0-9]{0,4})\s*[)]?\.?$')
+    ref = re.compile(r'(?<alltitle>.+)\s+[(]?См\.\s*№?\s*(?<ref>[1-9][0-9]{0,4})\s*[)]?\.?(?<contents>\s*С\s*о\s*д\s*е\s*р\s*ж.*)?$')
     hascity = split_title_at_city(rec.tail)
     is_the_same = the_same.match(rec.tail)
     is_ref = ref.match(rec.tail)
@@ -820,7 +820,8 @@ def extract_title(rec, verbose=False):
         rec['city'] = 'REF' + rec['ref']
         rec['publisher'] = ''
         rec['year'] = ''
-        rec.tail = ''
+        # после ссылки может идти содержание
+        rec.tail = is_ref.group('contents') or ''
     else:
         rec['maintitle'] = "NOTITLE"
         rec['city'] = ''
