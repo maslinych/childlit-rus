@@ -891,7 +891,7 @@ def normalize_price(match):
     rub = match.group('rub') or 0
     kop = match.group('kop') or 0
     try:
-        price = float('%d.%d' % (int(rub), int(kop)))
+        price = float('%d.%02d' % (int(rub), int(kop)))
     except ValueError:
         price = 0
     if price > 0:
