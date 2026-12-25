@@ -670,7 +670,7 @@ attribute and start and end line numbers)
         rec['num'] = str(itemno)
         rec.start = startline
         rec.end = lineno
-        rec['section'] = section
+        rec['section'] = ' '.join(seclist)
         rec['vol'] = vol
         yield rec
 
