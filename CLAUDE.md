@@ -11,7 +11,7 @@ A machine-readable bibliography of Russian-language Soviet children's books, 191
 ```
 txt/<vol>.txt ──split_records.py──▶ csv/<vol>.rec.csv (gitignored) ──concat──▶ csv/all.rec.csv
 csv/all.rec.csv + csv/authors_disamb.csv + csv/genres.csv + csv/normalized_fields.csv
-               + csv/lang_disamb.csv + csv/author_langs.csv ──export_editions.R──▶ dataset/editions.csv
+               + csv/lang_disamb.csv + csv/author_langs.csv + csv/refs.csv ──export_editions.R──▶ dataset/editions.csv
 ```
 
 - `make dataset`: rebuild `dataset/editions.csv`, which also rebuilds the per-volume records and `csv/all.rec.csv` as needed.
@@ -30,4 +30,5 @@ csv/all.rec.csv + csv/authors_disamb.csv + csv/genres.csv + csv/normalized_field
 - **Author disambiguation**: `csv/authors_disamb.csv` maps each surface `author` string to `match` (= `author_std`). It is **hand-curated**. The Makefile rule that originally generated it (`scripts/authors.R`) is deliberately commented out; never regenerate it. To split namesakes (a commit like "X дезамбигуирован"), edit rows here, often together with the txt, and then rebuild.
 - **`dataset/authors.csv`** is maintained by hand (Wikidata QIDs, dates, gender, languages) and is not produced by the Makefile. Whenever `author_std` values change, keep it in sync, or `make test-dataset` will fail. When the two files disagree on an id, check `git log -S'<id>'` before picking a side. Renames are often deliberate (commits like "ХайдовА > ХаидовА"), and an id that looks like a typo can be the curated one. Never merge namesakes or similar initials without evidence; when unsure, add a separate `authors.csv` row.
 - **Override tables keyed by `vol,num`**: `csv/genres.csv` supplies `genre`; `csv/normalized_fields.csv` replaces the parser's `publisher`, `series`, `bibaddon`, `addressee` and `volume`. `csv/lang_disamb.csv` normalizes `orig_lang` abbreviations. `csv/author_langs.csv` supplies a default original language per author (`enforce=yes` applies it even when the language is missing).
+- **`csv/refs.csv`** lists cross-reference records («См. 2120») whose author and contents are added to the main record (`main_num`) at export. All cross-references, and articles from periodicals, are omitted from `editions.csv`.
 - `manual/` holds hand-annotated samples (first prints, filters) used for analysis. `index/` holds per-volume author/illustrator indexes. Most other `scripts/*.R`/`*.Rmd` files are one-off analyses and Wikidata matching helpers, not part of the build.

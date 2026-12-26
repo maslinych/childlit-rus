@@ -18,7 +18,9 @@ option_list = list(
   make_option(c("-g", "--genres"), action="store", default=NA, type='character',
               help="genres info file (genres.csv)"),
   make_option(c("-n", "--normalized"), action="store", default=NA, type='character',
-              help="normalized fields file (normalized_fields.csv)")
+              help="normalized fields file (normalized_fields.csv)"),
+  make_option(c("-r", "--refs"), action="store", default=NA, type='character',
+              help="references that supplement main records (refs.csv)")
 )
 opt = parse_args(OptionParser(option_list=option_list))
 
@@ -28,6 +30,34 @@ g <- read_csv(opt$genres)
 nf <- read_csv(opt$normalized)
 l <- read_csv(opt$langs) |> mutate(orig_lang = str_replace(orig_lang, "[,.]$", "")) |> group_by(orig_lang) |> slice_head(n = 1)
 al <- read_csv(opt$author_langs)
+refs <- read_csv(opt$refs, col_types = cols(.default = "c"))
+
+## Отсылки из refs.csv дополняют основную запись (main_num): автор отсылки
+## добавляется к авторам сборника или комплекта, содержание — в contents.
+## Одна отсылка может вести к нескольким записям. Содержание, в котором только
+## номера («Содерж.: См. № 3642, 3643»), не переносим.
+## Сами отсылки в editions.csv не попадают (см. ниже).
+cat("References without a source or main record\n")
+bind_rows(anti_join(refs, d, by = c("vol", "num")),
+          anti_join(refs, d, by = c("vol", "main_num" = "num")))
+
+refs.add <- refs %>%
+    inner_join(select(d, vol, num, author, title, contents), by = c("vol", "num")) %>%
+    group_by(vol, num = main_num) %>%
+    summarise(ref_author = paste(unique(author[author != "NOAUTHOR"]), collapse = "; "),
+              ref_contents = paste0(title, ": ", contents)[!is.na(contents) & contents != "" & !str_detect(contents, "^См[.;]")] %>%
+                  paste(collapse = "; "),
+              .groups = "drop")
+
+d <- d %>%
+    left_join(refs.add, by = c("vol", "num"), relationship = "one-to-one") %>%
+    mutate(author = case_when(is.na(ref_author) | ref_author == "" ~ author,
+                              author == "NOAUTHOR" ~ ref_author,
+                              TRUE ~ paste(author, ref_author, sep = "; ")),
+           contents = case_when(is.na(ref_contents) | ref_contents == "" ~ contents,
+                                is.na(contents) | contents == "" ~ ref_contents,
+                                TRUE ~ paste(contents, ref_contents, sep = "; "))) %>%
+    select(-ref_author, -ref_contents)
 
 ## тест на дубликаты в авторах
 cat("Duplicate authors in disamb\n")
@@ -77,6 +107,31 @@ d.out <- d %>% select(-one_of('orig_lang')) %>%
     left_join(select(nf, -one_of(c('author', 'title', 'subtitle'))), by=c('vol', 'num'), relationship="one-to-one") %>%
     select(vol, num, author, author_std, title, subtitle, genre, editorial, orig_lang, transformed, volume, city, publisher, year, series, pages, printrun, price, addressee, contents, tail, bibaddon, section, thesame, start, end)
 
+
+## Записи, не являющиеся описаниями изданий, в editions.csv не включаем:
+## - отсылки к другим записям («Заглавие. См. 2120.»): парсер ставит в city
+##   REF<номер>, а если не разобрал отсылку, оставляет ее в tail (NOTITLE);
+## - все отсылки, перечисленные в refs.csv;
+## - описания статей из газет и журналов: NOTITLE, в tail — источник с годом
+##   («— Лит. газ., 1972, 17 мая, с. 2.»). Если такая ссылка стоит после
+##   «Рец.», это издание, у которого приведена рецензия.
+## Остальные NOTITLE — издания, которые не удалось разобрать, их сохраняем.
+d.out <- d.out %>%
+    left_join(distinct(refs, vol, num, in_refs = TRUE), by = c("vol", "num"), relationship = "one-to-one") %>%
+    mutate(nonedition = case_when(
+               in_refs ~ "reference",
+               str_detect(city, "^REF[0-9]") ~ "reference",
+               title == "NOTITLE" & str_detect(tail, "См\\. *№? *[0-9]") ~ "reference",
+               title == "NOTITLE" & str_detect(tail, ", 19[0-9]{2}, ") &
+                   !str_detect(tail, "Р *е *ц *[.]") ~ "article"))
+
+cat("Omitted non-edition records\n")
+d.out %>% filter(!is.na(nonedition)) %>% count(vol, nonedition) %>% print(n = Inf)
+
+d.out <- d.out %>% filter(is.na(nonedition)) %>% select(-nonedition, -in_refs)
+
+cat("Unparsed records (NOTITLE)\n")
+d.out %>% filter(title == "NOTITLE") %>% select(vol, num, tail)
 
 ## тест на несматченных авторов
 cat("Nonmatched author lists\n")
