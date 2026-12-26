@@ -855,7 +855,8 @@ def process_the_same(rec, prev, verbose=False):
     if has_delimiter:
         rec['subtitle'] = has_delimiter.group('subtitle')
         rec.tail = has_delimiter.group('tail')
-    the_same_addon = re.compile(r'((?<addon>[^@]+?)?(\s*—\s*)?(?<year>19[1-8][0-9]|[Бб]\.\s+г\.))?(?<tail>.*)$', re.U | re.VERBOSE)
+    # год в скобках («(Героич. оборона 1941 г.)») относится к заглавию
+    the_same_addon = re.compile(r'((?<addon>[^@]+?)?(\s*—\s*)?(?<year>19[1-8][0-9](?!\s*г\.\s*\))|[Бб]\.\s+г\.))?(?<tail>.*)$', re.U | re.VERBOSE)
     has_the_same_addon = the_same_addon.match(rec.tail)
     hascity = split_title_at_city('. '.join(['TITLE', rec.tail.strip()]))
     if hascity:
