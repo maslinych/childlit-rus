@@ -785,7 +785,10 @@ def format_multi_cities(cities):
 
 def split_title_at_city(tail):
     """break record into title-related part and publication data using city as a hint"""
-    INFO = r'(?<city>(' + CITY + r')(\s?(;|—-?)\s?(' + CITY + r')){0,4})[.,:](?<publisher>.*?)\s+(?<year>19[1-8][0-9]|[Бб]\.\s+г\.|[Бб]/г\.?)[\p{P}\s](\s*—\s*)?(?<tail>.*)$'
+    # «Изд. выходит с 1966 г. Ч. 3. 1972»: год начала издания — не год выхода книги;
+    # год перед косой чертой («1978/Худож. … 1977») — заглавие выпуска календаря
+    SERIAL = r'(?<serial>Изд\.?\s+выходит\s+с\s+\.?19[1-8][0-9]\s.*?)[\s—]\s*(?=19[1-8][0-9](?!\s*/))'
+    INFO = r'(?<city>(' + CITY + r')(\s?(;|—-?)\s?(' + CITY + r')){0,4})[.,:](?<publisher>.*?)(\s+|[\s—■]*' + SERIAL + r')(?<year>19[1-8][0-9]|[Бб]\.\s+г\.|[Бб]/г\.?)[\p{P}\s](\s*—\s*)?(?<tail>.*)$'
     if '@' in tail:
         break_at_city = re.compile(r'(?<alltitle>[^@]+\s+)@\s*' +
                                    INFO, re.U | re.VERBOSE)
@@ -793,6 +796,14 @@ def split_title_at_city(tail):
         break_at_city = re.compile(r'(?<alltitle>([\p{Lu}\d«(i№]|\.\.\.).+?[,.)?!—-])\s*'
                    + INFO, re.U | re.VERBOSE)
     return break_at_city.match(tail)
+
+
+def tail_after_city(hascity):
+    """remaining text, including the serial note that precedes the year"""
+    serial = hascity.group('serial')
+    if serial:
+        return ' '.join([serial.strip(' —'), hascity.group('tail')])
+    return hascity.group('tail')
 
 
 def extract_title(rec, verbose=False):
@@ -813,7 +824,7 @@ def extract_title(rec, verbose=False):
         rec['city'] = format_multi_cities(hascity.group('city'))
         rec['publisher'] = hascity.group('publisher').strip(' ,')
         rec['year'] = hascity.group('year')
-        rec.tail = hascity.group('tail')
+        rec.tail = tail_after_city(hascity)
     elif is_ref:
         rec['maintitle'] = is_ref.group('alltitle').strip(' ,—-')
         rec['ref'] = is_ref.group('ref')
@@ -854,7 +865,7 @@ def process_the_same(rec, prev, verbose=False):
         has_addon = re.match(r'TITLE.\s+(?<addon>.+)$', hascity.group('alltitle'))
         if has_addon:
             rec['editorial'] = has_addon.group('addon').strip(' .,—')
-        rec.tail = hascity.group('tail')
+        rec.tail = tail_after_city(hascity)
     else:
         if has_the_same_addon.group('year'):
             rec['year'] = has_the_same_addon.group('year')
