@@ -35,6 +35,15 @@ class DataIntegrityTestCase(unittest.TestCase):
         dups = uids[uids.duplicated()]
         self.assertEqual(0, len(dups), msg='duplicate ids: %s' % ' '.join(dups))
 
+    def test_no_empty_cells(self):
+        """check that missing values are marked with NA, not with an empty cell"""
+        tests_dir = os.path.dirname(os.path.abspath(__file__))
+        for table in ["editions.csv", "authors.csv", "bibliography.csv", "work-ids.csv"]:
+            df = pd.read_csv(os.path.join(tests_dir, "..", table), dtype=str, keep_default_na=False)
+            empty = (df == "").sum()
+            with self.subTest(table=table):
+                self.assertEqual(0, empty.sum(), msg='empty cells in %s: %s' % (table, empty[empty > 0].to_dict()))
+
     def test_vol_ids_present_in_bibliography(self):
         """check that vol ids in editions match those in bibliography"""
         bib_vols = list(self.bib_df['vol'])

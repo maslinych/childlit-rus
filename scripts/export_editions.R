@@ -137,6 +137,10 @@ d.out %>% filter(title == "NOTITLE") %>% select(vol, num, tail)
 cat("Nonmatched author lists\n")
 d.out %>% filter(author != "NOAUTHOR" & is.na(author_std))
 
+## Отсутствие значения во всех колонках обозначаем NA. Замену делаем в самом
+## конце: проверки выше (str_detect по tail и city) рассчитаны на пустые строки.
+d.out <- d.out %>% mutate(across(where(is.character), ~ na_if(.x, "")))
+
 ## записываем результат
 write_csv(d.out, opt$outfile, eol="\n")
 
